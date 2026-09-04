@@ -10,6 +10,9 @@ see LICENSE file.
 #include "libtorrent/session.hpp"
 #include "libtorrent/magnet_uri.hpp"
 #include "libtorrent/torrent_handle.hpp"
+#include "libtorrent/torrent_info.hpp"
+#include "libtorrent/torrent_flags.hpp"
+#include "libtorrent/download_priority.hpp"
 #include "libtorrent/read_resume_data.hpp"
 #include "libtorrent/session_stats.hpp"
 #include "libtorrent/alert_types.hpp"
@@ -18,6 +21,7 @@ see LICENSE file.
 #include <libtorrent.h>
 #include <stdarg.h>
 #include <unordered_map>
+#include <vector>
 
 namespace {
 
@@ -521,6 +525,148 @@ TORRENT_EXPORT int torrent_get_setting(int const tor, int const tag, void* value
 		default:
 			return -2;
 	}
+}
+
+TORRENT_EXPORT void session_post_torrent_updates(libtorrent_session* ses)
+{
+	auto* s = reinterpret_cast<lt::session*>(ses);
+	if (!s) return;
+	s->post_torrent_updates();
+}
+
+TORRENT_EXPORT libtorrent_session* session_create_defaults()
+{
+	lt::settings_pack pack;
+	pack.set_int(lt::settings_pack::alert_mask
+		, lt::alert_category::status
+		| lt::alert_category::error
+		| lt::alert_category::storage);
+	pack.set_bool(lt::settings_pack::enable_dht, true);
+	pack.set_bool(lt::settings_pack::enable_lsd, true);
+	pack.set_bool(lt::settings_pack::enable_upnp, true);
+	pack.set_bool(lt::settings_pack::enable_natpmp, true);
+	return reinterpret_cast<libtorrent_session*>(new (std::nothrow) lt::session(std::move(pack)));
+}
+
+TORRENT_EXPORT int session_add_magnet(libtorrent_session* ses
+	, char const* magnet_uri, char const* save_path, int flags)
+{
+	if (!ses || !magnet_uri || !save_path) return -1;
+	lt::error_code ec;
+	lt::add_torrent_params params = lt::parse_magnet_uri(magnet_uri, ec);
+	if (ec) return -1;
+	params.save_path = save_path;
+	params.flags = lt::torrent_flags_t(std::uint64_t(flags));
+
+	auto* s = reinterpret_cast<lt::session*>(ses);
+	lt::torrent_handle h = s->add_torrent(params, ec);
+	if (ec || !h.is_valid()) return -1;
+
+	int i = find_handle(h);
+	if (i == -1) i = add_handle(h);
+	return i;
+}
+
+TORRENT_EXPORT int torrent_pause(int tor)
+{
+	lt::torrent_handle h = get_handle(tor);
+	if (!h.is_valid()) return -1;
+	h.unset_flags(lt::torrent_flags::auto_managed);
+	h.pause();
+	return 0;
+}
+
+TORRENT_EXPORT int torrent_resume(int tor)
+{
+	lt::torrent_handle h = get_handle(tor);
+	if (!h.is_valid()) return -1;
+	h.resume();
+	h.set_flags(lt::torrent_flags::auto_managed);
+	return 0;
+}
+
+TORRENT_EXPORT int torrent_has_metadata(int tor)
+{
+	lt::torrent_handle h = get_handle(tor);
+	if (!h.is_valid()) return 0;
+	return h.torrent_file() ? 1 : 0;
+}
+
+TORRENT_EXPORT int torrent_file_count(int tor)
+{
+	lt::torrent_handle h = get_handle(tor);
+	if (!h.is_valid()) return -1;
+	std::shared_ptr<lt::torrent_info const> ti = h.torrent_file();
+	if (!ti) return -1;
+	return ti->num_files();
+}
+
+TORRENT_EXPORT int torrent_file_at(int tor, int file_index
+	, char* path_buf, int* path_size, int64_t* file_size)
+{
+	lt::torrent_handle h = get_handle(tor);
+	if (!h.is_valid() || path_buf == nullptr || path_size == nullptr) return -1;
+	std::shared_ptr<lt::torrent_info const> ti = h.torrent_file();
+	if (!ti) return -1;
+	if (file_index < 0 || file_index >= ti->num_files()) return -1;
+
+	lt::file_index_t const idx{file_index};
+	std::string const path = ti->files().file_path(idx);
+	if (*path_size <= int(path.size())) return -2;
+	std::memcpy(path_buf, path.c_str(), path.size() + 1);
+	*path_size = int(path.size() + 1);
+	if (file_size) *file_size = ti->files().file_size(idx);
+	return 0;
+}
+
+TORRENT_EXPORT int torrent_set_file_priority(int tor, int file_index, int priority)
+{
+	lt::torrent_handle h = get_handle(tor);
+	if (!h.is_valid()) return -1;
+	if (!h.torrent_file()) return -1;
+	if (file_index < 0 || file_index >= h.torrent_file()->num_files()) return -1;
+	if (priority < 0) priority = 0;
+	if (priority > 7) priority = 7;
+	h.file_priority(lt::file_index_t{file_index}, lt::download_priority_t(std::uint8_t(priority)));
+	return 0;
+}
+
+TORRENT_EXPORT int torrent_set_file_priorities(int tor
+	, uint8_t const* priorities, int count)
+{
+	lt::torrent_handle h = get_handle(tor);
+	if (!h.is_valid() || priorities == nullptr) return -1;
+	std::shared_ptr<lt::torrent_info const> ti = h.torrent_file();
+	if (!ti) return -1;
+	if (count != ti->num_files()) return -1;
+
+	std::vector<lt::download_priority_t> prios;
+	prios.reserve(std::size_t(count));
+	for (int i = 0; i < count; ++i)
+	{
+		std::uint8_t p = priorities[i];
+		if (p > 7) p = 7;
+		prios.push_back(lt::download_priority_t{p});
+	}
+	h.prioritize_files(prios);
+	return 0;
+}
+
+TORRENT_EXPORT int torrent_get_name(int tor, char* buf, int size)
+{
+	lt::torrent_handle h = get_handle(tor);
+	if (!h.is_valid() || buf == nullptr || size <= 0) return -1;
+	std::string name = h.status(lt::torrent_handle::query_name).name;
+	if (size <= int(name.size())) return -2;
+	std::memcpy(buf, name.c_str(), name.size() + 1);
+	return 0;
+}
+
+TORRENT_EXPORT int torrent_is_paused(int tor)
+{
+	lt::torrent_handle h = get_handle(tor);
+	if (!h.is_valid()) return 0;
+	return bool(h.flags() & lt::torrent_flags::paused) ? 1 : 0;
 }
 
 } // extern "C"

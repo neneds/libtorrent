@@ -735,6 +735,7 @@ feature_option(build_tests "build tests" OFF)
 feature_option(build_examples "build examples" OFF)
 feature_option(build_tools "build tools" OFF)
 feature_option(python-bindings "build python bindings" OFF)
+# C bindings are gated inside bindings/CMakeLists.txt via option(c-bindings).
 feature_option(python-egg-info "generate python egg info" OFF)
 feature_option(python-install-system-dir "Install python bindings to the system installation directory rather than the CMake installation prefix" OFF)
 

@@ -286,6 +286,44 @@ LIBTORRENT_C_DECL int torrent_set_settings(int tor, int first_tag, ...);
 // to the buffer size.
 LIBTORRENT_C_DECL int torrent_get_setting(int tor, int tag, void* value, int* value_size);
 
+// --- Vidora / Swift helpers -------------------------------------------------
+
+// Non-variadic constructors for Swift (Swift cannot call C varargs).
+LIBTORRENT_C_DECL struct libtorrent_session* session_create_defaults(void);
+LIBTORRENT_C_DECL int session_add_magnet(struct libtorrent_session* ses
+	, char const* magnet_uri, char const* save_path, int flags);
+
+// Ask the session to post state_update_alert for all torrents.
+LIBTORRENT_C_DECL void session_post_torrent_updates(struct libtorrent_session* ses);
+
+// Pause/resume (clears/sets auto-managed around pause so the torrent stays paused).
+LIBTORRENT_C_DECL int torrent_pause(int tor);
+LIBTORRENT_C_DECL int torrent_resume(int tor);
+
+// Non-zero when metadata is available (file list can be queried).
+LIBTORRENT_C_DECL int torrent_has_metadata(int tor);
+
+// Number of files, or -1 on error / no metadata.
+LIBTORRENT_C_DECL int torrent_file_count(int tor);
+
+// Copy file path (relative) into path_buf. path_size is in/out buffer size.
+// Writes file size into file_size when non-NULL. Returns 0 on success.
+LIBTORRENT_C_DECL int torrent_file_at(int tor, int file_index
+	, char* path_buf, int* path_size, int64_t* file_size);
+
+// Priority: 0 = don't download, 1..7 = download (4 = default).
+LIBTORRENT_C_DECL int torrent_set_file_priority(int tor, int file_index, int priority);
+
+// Set priorities for all files. ``priorities`` length must equal torrent_file_count().
+LIBTORRENT_C_DECL int torrent_set_file_priorities(int tor
+	, uint8_t const* priorities, int count);
+
+// Copy torrent display name into buf. Returns 0 on success.
+LIBTORRENT_C_DECL int torrent_get_name(int tor, char* buf, int size);
+
+// Non-zero when the torrent is paused.
+LIBTORRENT_C_DECL int torrent_is_paused(int tor);
+
 #ifdef __cplusplus
 }
 #endif

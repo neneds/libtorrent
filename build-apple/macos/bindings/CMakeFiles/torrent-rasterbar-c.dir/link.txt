@@ -1,0 +1,2 @@
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ar qc libtorrent-rasterbar-c.a "CMakeFiles/torrent-rasterbar-c.dir/c/src/library.cpp.o" "CMakeFiles/torrent-rasterbar-c.dir/c/src/settings.cpp.o"
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ranlib libtorrent-rasterbar-c.a

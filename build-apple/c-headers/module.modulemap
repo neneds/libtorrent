@@ -1,0 +1,7 @@
+module LibtorrentC {
+    umbrella header "libtorrent.h"
+    header "libtorrent_settings.h"
+    header "libtorrent_alerts.h"
+    export *
+    link "LibtorrentC"
+}

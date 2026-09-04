@@ -1,0 +1,14 @@
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/CMakeFiles/torrent-rasterbar.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/CMakeFiles/edit_cache.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/CMakeFiles/rebuild_cache.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/CMakeFiles/list_install_components.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/CMakeFiles/install.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/CMakeFiles/install/local.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/CMakeFiles/install/strip.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/bindings/CMakeFiles/torrent-rasterbar-c.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/bindings/CMakeFiles/edit_cache.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/bindings/CMakeFiles/rebuild_cache.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/bindings/CMakeFiles/list_install_components.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/bindings/CMakeFiles/install.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/bindings/CMakeFiles/install/local.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/bindings/CMakeFiles/install/strip.dir

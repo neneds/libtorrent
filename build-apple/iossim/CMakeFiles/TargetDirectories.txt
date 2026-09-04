@@ -1,0 +1,14 @@
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/CMakeFiles/torrent-rasterbar.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/CMakeFiles/edit_cache.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/CMakeFiles/rebuild_cache.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/CMakeFiles/list_install_components.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/CMakeFiles/install.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/CMakeFiles/install/local.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/CMakeFiles/install/strip.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/bindings/CMakeFiles/torrent-rasterbar-c.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/bindings/CMakeFiles/edit_cache.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/bindings/CMakeFiles/rebuild_cache.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/bindings/CMakeFiles/list_install_components.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/bindings/CMakeFiles/install.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/bindings/CMakeFiles/install/local.dir
+/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/iossim/bindings/CMakeFiles/install/strip.dir
