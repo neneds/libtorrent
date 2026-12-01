@@ -14,12 +14,16 @@ see LICENSE file.
 #include "libtorrent/torrent_flags.hpp"
 #include "libtorrent/download_priority.hpp"
 #include "libtorrent/read_resume_data.hpp"
+#include "libtorrent/write_resume_data.hpp"
 #include "libtorrent/session_stats.hpp"
 #include "libtorrent/alert_types.hpp"
 #include "libtorrent/load_torrent.hpp"
+#include "libtorrent/settings_pack.hpp"
+#include "libtorrent/span.hpp"
 
 #include <libtorrent.h>
 #include <stdarg.h>
+#include <cstring>
 #include <unordered_map>
 #include <vector>
 
@@ -556,10 +560,38 @@ TORRENT_EXPORT libtorrent_session* session_create_defaults()
 TORRENT_EXPORT int session_add_magnet(libtorrent_session* ses
 	, char const* magnet_uri, char const* save_path, int flags)
 {
+	return session_add_magnet_with_resume(ses, magnet_uri, save_path, flags, nullptr, 0);
+}
+
+TORRENT_EXPORT int session_add_magnet_with_resume(libtorrent_session* ses
+	, char const* magnet_uri, char const* save_path, int flags
+	, char const* resume_data, int resume_size)
+{
 	if (!ses || !magnet_uri || !save_path) return -1;
+
 	lt::error_code ec;
-	lt::add_torrent_params params = lt::parse_magnet_uri(magnet_uri, ec);
-	if (ec) return -1;
+	lt::add_torrent_params params;
+	bool loaded_resume = false;
+	if (resume_data != nullptr && resume_size > 0)
+	{
+		params = lt::read_resume_data(
+			lt::span<char const>(resume_data, std::size_t(resume_size)), ec);
+		loaded_resume = !ec;
+	}
+
+	if (!loaded_resume)
+	{
+		ec.clear();
+		params = lt::parse_magnet_uri(magnet_uri, ec);
+		if (ec) return -1;
+	}
+	else
+	{
+		// Overlay magnet fields (info-hash / trackers) onto resume params.
+		lt::error_code mec;
+		lt::parse_magnet_uri(magnet_uri, params, mec);
+	}
+
 	params.save_path = save_path;
 	params.flags = lt::torrent_flags_t(std::uint64_t(flags));
 
@@ -570,6 +602,19 @@ TORRENT_EXPORT int session_add_magnet(libtorrent_session* ses
 	int i = find_handle(h);
 	if (i == -1) i = add_handle(h);
 	return i;
+}
+
+TORRENT_EXPORT int session_configure_download_performance(
+	libtorrent_session* ses, int download_rate_limit_bytes_per_second)
+{
+	auto* s = reinterpret_cast<lt::session*>(ses);
+	if (!s) return -1;
+	if (download_rate_limit_bytes_per_second < 0) download_rate_limit_bytes_per_second = 0;
+
+	lt::settings_pack pack;
+	pack.set_int(lt::settings_pack::download_rate_limit, download_rate_limit_bytes_per_second);
+	s->apply_settings(pack);
+	return 0;
 }
 
 TORRENT_EXPORT int torrent_pause(int tor)
@@ -672,6 +717,35 @@ TORRENT_EXPORT int torrent_is_paused(int tor)
 	lt::torrent_handle h = get_handle(tor);
 	if (!h.is_valid()) return 0;
 	return bool(h.flags() & lt::torrent_flags::paused) ? 1 : 0;
+}
+
+TORRENT_EXPORT int torrent_save_resume_data(int tor)
+{
+	lt::torrent_handle h = get_handle(tor);
+	if (!h.is_valid()) return -1;
+	h.save_resume_data(lt::torrent_handle::flush_disk_cache
+		| lt::torrent_handle::save_info_dict);
+	return 0;
+}
+
+TORRENT_EXPORT int alert_resume_data(libtorrent_alert const* alert, char* buf, int* size)
+{
+	if (alert == nullptr || size == nullptr) return -1;
+	auto const* base = reinterpret_cast<lt::alert const*>(alert);
+	auto const* rd = lt::alert_cast<lt::save_resume_data_alert>(base);
+	if (rd == nullptr) return -1;
+
+	std::vector<char> data = lt::write_resume_data_buf(rd->params);
+	int const needed = int(data.size());
+	if (buf == nullptr || *size < needed)
+	{
+		*size = needed;
+		return -2;
+	}
+
+	std::memcpy(buf, data.data(), data.size());
+	*size = needed;
+	return 0;
 }
 
 } // extern "C"

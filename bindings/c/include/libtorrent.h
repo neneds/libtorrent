@@ -292,6 +292,15 @@ LIBTORRENT_C_DECL int torrent_get_setting(int tor, int tag, void* value, int* va
 LIBTORRENT_C_DECL struct libtorrent_session* session_create_defaults(void);
 LIBTORRENT_C_DECL int session_add_magnet(struct libtorrent_session* ses
 	, char const* magnet_uri, char const* save_path, int flags);
+// Like session_add_magnet, but seeds add_torrent_params from resume bytes first.
+// resume_data may be NULL / resume_size 0 (then behaves like session_add_magnet).
+LIBTORRENT_C_DECL int session_add_magnet_with_resume(struct libtorrent_session* ses
+	, char const* magnet_uri, char const* save_path, int flags
+	, char const* resume_data, int resume_size);
+
+// Session download rate limit in bytes/sec (0 = unlimited). Returns 0 on success.
+LIBTORRENT_C_DECL int session_configure_download_performance(
+	struct libtorrent_session* ses, int download_rate_limit_bytes_per_second);
 
 // Ask the session to post state_update_alert for all torrents.
 LIBTORRENT_C_DECL void session_post_torrent_updates(struct libtorrent_session* ses);
@@ -323,6 +332,15 @@ LIBTORRENT_C_DECL int torrent_get_name(int tor, char* buf, int size);
 
 // Non-zero when the torrent is paused.
 LIBTORRENT_C_DECL int torrent_is_paused(int tor);
+
+// Requests a save_resume_data_alert (type 37) for the torrent. Returns 0 on success.
+LIBTORRENT_C_DECL int torrent_save_resume_data(int tor);
+
+// If alert is save_resume_data_alert, writes bencoded resume bytes into buf.
+// Pass buf == NULL (or *size too small) to query required size via *size; returns -2
+// when size was insufficient / queried, 0 when bytes were written, -1 on wrong alert.
+LIBTORRENT_C_DECL int alert_resume_data(struct libtorrent_alert const* alert
+	, char* buf, int* size);
 
 #ifdef __cplusplus
 }
