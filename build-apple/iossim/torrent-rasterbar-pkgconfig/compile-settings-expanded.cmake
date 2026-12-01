@@ -1,6 +1,6 @@
 set(_TARGET_INTERFACE_LINK_LIBRARIES "-framework CoreFoundation;-framework SystemConfiguration")
 set(_TARGET_INTERFACE_COMPILE_OPTIONS "-fexceptions")
-set(_TARGET_INTERFACE_INCLUDE_DIRS ";${CMAKE_INSTALL_PREFIX}/include;/Users/denisemerlidecastro/Downloads/Code/videodown-rl/vendor/boost_1_86_0")
+set(_TARGET_INTERFACE_INCLUDE_DIRS ";${CMAKE_INSTALL_PREFIX}/include;/opt/homebrew/opt/boost/include")
 set(_TARGET_INTERFACE_DEFINITIONS ";BOOST_ASIO_NO_DEPRECATED;BOOST_SYSTEM_USE_UTF8;TORRENT_ABI_VERSION=2;TORRENT_USE_RTC=0")
 set(_TARGET_OUTPUT_NAME "torrent-rasterbar")
 

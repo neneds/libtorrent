@@ -7,7 +7,7 @@ if(CMAKE_VERSION VERSION_LESS "2.8.3")
    message(FATAL_ERROR "CMake >= 2.8.3 required")
 endif()
 cmake_policy(PUSH)
-cmake_policy(VERSION 2.8.3...3.29)
+cmake_policy(VERSION 2.8.3...4.3)
 #----------------------------------------------------------------
 # Generated CMake target import file.
 #----------------------------------------------------------------
@@ -51,7 +51,7 @@ add_library(LibtorrentRasterbar::torrent-rasterbar-c STATIC IMPORTED)
 
 set_target_properties(LibtorrentRasterbar::torrent-rasterbar-c PROPERTIES
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
-  INTERFACE_INCLUDE_DIRECTORIES "/Users/denisemerlidecastro/Downloads/Code/libtorrent/bindings/c/include"
+  INTERFACE_INCLUDE_DIRECTORIES "/Users/dennismerli/Documents/Projects/libtorrent/bindings/c/include"
   INTERFACE_LINK_LIBRARIES "LibtorrentRasterbar::torrent-rasterbar"
 )
 
@@ -59,25 +59,25 @@ set_target_properties(LibtorrentRasterbar::torrent-rasterbar-c PROPERTIES
 add_library(LibtorrentRasterbar::torrent-rasterbar STATIC IMPORTED)
 
 set_target_properties(LibtorrentRasterbar::torrent-rasterbar PROPERTIES
-  INTERFACE_COMPILE_DEFINITIONS "\$<\$<CONFIG:Debug>:TORRENT_USE_ASSERTS>;BOOST_ASIO_NO_DEPRECATED;BOOST_SYSTEM_USE_UTF8;TORRENT_ABI_VERSION=2;TORRENT_USE_RTC=0"
+  INTERFACE_COMPILE_DEFINITIONS "\$<\$<CONFIG:Debug>:TORRENT_USE_ASSERTS>;BOOST_ASIO_NO_DEPRECATED;BOOST_SYSTEM_USE_UTF8;TORRENT_ABI_VERSION=2;TORRENT_USE_RTC=0;TORRENT_USE_OPENSSL;TORRENT_USE_LIBCRYPTO;TORRENT_SSL_PEERS;OPENSSL_NO_SSL2;OPENSSL_NO_SSL3;OPENSSL_NO_TLS1;OPENSSL_NO_TLS1_1;OPENSSL_NO_DTLS1"
   INTERFACE_COMPILE_FEATURES "cxx_std_17"
   INTERFACE_COMPILE_OPTIONS "-fexceptions"
-  INTERFACE_INCLUDE_DIRECTORIES "/Users/denisemerlidecastro/Downloads/Code/libtorrent/include"
-  INTERFACE_LINK_LIBRARIES "Threads::Threads;-framework CoreFoundation;-framework SystemConfiguration;Boost::headers"
+  INTERFACE_INCLUDE_DIRECTORIES "/Users/dennismerli/Documents/Projects/libtorrent/include"
+  INTERFACE_LINK_LIBRARIES "Threads::Threads;-framework CoreFoundation;-framework SystemConfiguration;OpenSSL::SSL;Boost::headers"
 )
 
 # Import target "LibtorrentRasterbar::torrent-rasterbar-c" for configuration "Release"
 set_property(TARGET LibtorrentRasterbar::torrent-rasterbar-c APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(LibtorrentRasterbar::torrent-rasterbar-c PROPERTIES
   IMPORTED_LINK_INTERFACE_LANGUAGES_RELEASE "CXX"
-  IMPORTED_LOCATION_RELEASE "/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/bindings/libtorrent-rasterbar-c.a"
+  IMPORTED_LOCATION_RELEASE "/Users/dennismerli/Documents/Projects/libtorrent/build-apple/macos/bindings/libtorrent-rasterbar-c.a"
   )
 
 # Import target "LibtorrentRasterbar::torrent-rasterbar" for configuration "Release"
 set_property(TARGET LibtorrentRasterbar::torrent-rasterbar APPEND PROPERTY IMPORTED_CONFIGURATIONS RELEASE)
 set_target_properties(LibtorrentRasterbar::torrent-rasterbar PROPERTIES
   IMPORTED_LINK_INTERFACE_LANGUAGES_RELEASE "CXX"
-  IMPORTED_LOCATION_RELEASE "/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/macos/libtorrent-rasterbar.a"
+  IMPORTED_LOCATION_RELEASE "/Users/dennismerli/Documents/Projects/libtorrent/build-apple/macos/libtorrent-rasterbar.a"
   )
 
 # This file does not depend on other imported targets which have

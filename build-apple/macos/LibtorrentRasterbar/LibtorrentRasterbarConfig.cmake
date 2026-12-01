@@ -12,6 +12,7 @@ get_filename_component(PACKAGE_PREFIX_DIR "${CMAKE_CURRENT_LIST_DIR}/../../../" 
 
 include(CMakeFindDependencyMacro)
 find_dependency(Threads)
+find_dependency(OpenSSL)
 find_dependency(Boost)
 
 include("${CMAKE_CURRENT_LIST_DIR}/LibtorrentRasterbarTargets.cmake")

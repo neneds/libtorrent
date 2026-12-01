@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/dennismerli/Documents/Projects/libtorrent/build-apple/ios/cmake_install.cmake",
+		"/Users/dennismerli/Documents/Projects/libtorrent/build-apple/ios/bindings/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

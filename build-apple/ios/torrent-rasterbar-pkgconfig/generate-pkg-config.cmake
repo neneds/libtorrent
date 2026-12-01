@@ -1,7 +1,7 @@
 cmake_policy(SET CMP0007 NEW)
 cmake_policy(SET CMP0011 NEW)
 
-include("/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/ios/torrent-rasterbar-pkgconfig/compile-settings-expanded.cmake")
+include("/Users/dennismerli/Documents/Projects/libtorrent/build-apple/ios/torrent-rasterbar-pkgconfig/compile-settings-expanded.cmake")
 
 function (cmake_list_to_pkg_config _result _list _prefix)
 	set(_tmp_list "${_list}")
@@ -56,5 +56,5 @@ cmake_list_to_pkg_config(_interface_include_dirs "${_TARGET_INTERFACE_INCLUDE_DI
 set(_interface_compile_options "${_TARGET_INTERFACE_COMPILE_OPTIONS}")
 string(REPLACE ";" " " _interface_compile_options "${_interface_compile_options}")
 
-configure_file("/Users/denisemerlidecastro/Downloads/Code/libtorrent/cmake/Modules/GeneratePkgConfig/pkg-config.cmake.in" "/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/ios/torrent-rasterbar-pkgconfig/libtorrent-rasterbar.pc" @ONLY)
-file(INSTALL "/Users/denisemerlidecastro/Downloads/Code/libtorrent/build-apple/ios/torrent-rasterbar-pkgconfig/libtorrent-rasterbar.pc" DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/pkgconfig")
+configure_file("/Users/dennismerli/Documents/Projects/libtorrent/cmake/Modules/GeneratePkgConfig/pkg-config.cmake.in" "/Users/dennismerli/Documents/Projects/libtorrent/build-apple/ios/torrent-rasterbar-pkgconfig/libtorrent-rasterbar.pc" @ONLY)
+file(INSTALL "/Users/dennismerli/Documents/Projects/libtorrent/build-apple/ios/torrent-rasterbar-pkgconfig/libtorrent-rasterbar.pc" DESTINATION "${CMAKE_INSTALL_PREFIX}/lib/pkgconfig")
